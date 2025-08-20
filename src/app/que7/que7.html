@@ -1,0 +1,29 @@
+<div>
+  <div *ngIf="employees.length > 0; else noRecords">
+    <h2>Employee List</h2>
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Name</th>
+          <th>Gender</th>
+          <th>Annual Salary</th>
+          <th>Date of Birth</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let employee of employees">
+          <td>{{ employee.code | uppercase }}</td>
+          <td>{{ employee.name | titlecase }}</td>
+          <td>{{ employee.gender }}</td>
+          <td>INR {{ employee.annualSalary | number:'1.2-2' }}</td>
+          <td>{{ employee.dateOfBirth | date:'fullDate' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noRecords>
+    <h1>There are no records</h1>
+  </ng-template>
+</div>

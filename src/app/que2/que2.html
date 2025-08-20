@@ -1,0 +1,64 @@
+<div class="container">
+  <h2>String Interpolation Demo - Question 2</h2>
+  
+  <div class="input-section">
+    <h3>Edit Values:</h3>
+    
+    <div class="form-group">
+      <label for="name">Name:</label>
+      <input 
+        type="text" 
+        id="name"
+        [(ngModel)]="name" 
+        class="form-control"
+        placeholder="Enter your name">
+    </div>
+
+    <div class="form-group">
+      <label for="age">Age:</label>
+      <input 
+        type="number" 
+        id="age"
+        [(ngModel)]="age" 
+        class="form-control"
+        placeholder="Enter your age">
+    </div>
+  </div>
+
+
+  <div class="display-section">
+    <h3>Real-time Display using String Interpolation:</h3>
+    
+    <div class="interpolation-examples">
+      <p class="example">
+        <strong>Basic Interpolation:</strong><br>
+        Name: {{ name }}<br>
+        Age: {{ age }}
+      </p>
+      
+      <p class="example">
+        
+        Hello {{ name }}! You are {{ age }} years old.
+      </p>
+      
+      <p class="example">
+        
+        {{ name }} is {{ age >= 18 ? 'an adult' : 'a minor' }}.
+      </p>
+      
+      <p class="example">
+        
+        Name in uppercase: {{ name.toUpperCase() }}<br>
+        Name length: {{ name.length }} characters
+      </p>
+      
+      <p class="example">
+        
+        Birth year (approx): {{ 2025 - age }}<br>
+       
+      </p>
+    </div>
+  </div>
+
+  
+</div>

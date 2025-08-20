@@ -1,0 +1,24 @@
+
+<div class="container">
+  <h2>Employee Details</h2>
+  <table class="employee-table">
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Gender</th>
+        <th>Annual Salary</th>
+        <th>Date of Birth</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let employee of employees">
+        <td>{{ employee.code | uppercase }}</td>
+        <td>{{ employee.name | titlecase }}</td>
+        <td>{{ employee.gender }}</td>
+        <td>{{ employee.annualSalary | currency:'INR':'symbol':'1.2-2' }}</td>
+        <td>{{ employee.dateOfBirth  }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,39 @@
+
+<div>
+  <h2>Add New Employee</h2>
+  <form (ngSubmit)="onSubmit()">
+    <table>
+      <tr>
+        <td>Employee Code:</td>
+        <td><input type="text" [(ngModel)]="employee.code" name="code" required></td>
+      </tr>
+      <tr>
+        <td>Name:</td>
+        <td><input type="text" [(ngModel)]="employee.name" name="name" required></td>
+      </tr>
+      <tr>
+        <td>Gender:</td>
+        <td>
+          <select [(ngModel)]="employee.gender" name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td>Annual Salary:</td>
+        <td><input type="number" [(ngModel)]="employee.annualSalary" name="annualSalary" required></td>
+      </tr>
+      <tr>
+        <td>Date of Birth:</td>
+        <td><input type="text" [(ngModel)]="employee.dateOfBirth" name="dateOfBirth" placeholder="dd/mm/yyyy" required></td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <button type="submit">Add Employee</button>
+        </td>
+      </tr>
+    </table>
+  </form>
+</div>

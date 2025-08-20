@@ -1,0 +1,34 @@
+
+<div>
+  <h1>Product Management - Delete Operations</h1>
+  
+  <div>
+    <h2>Products</h2>
+    <button (click)="deleteAllProducts()" [disabled]="products.length === 0 || isLoading">
+      {{ isLoading ? 'Deleting...' : 'Delete All Products' }}
+    </button>
+    
+    <div *ngIf="isLoading">
+      <p>Loading...</p>
+    </div>
+    
+    <ul id="products" *ngIf="!isLoading">
+      <li *ngFor="let product of products">
+        <div>
+          <img [src]="product.thumbnail" [alt]="product.title" width="100" height="100">
+          <h3>{{ product.title }}</h3>
+          <p>{{ product.description }}</p>
+          <p><strong>Price:</strong> ${{ product.price }}</p>
+          <p><strong>Rating:</strong> {{ product.rating }}/5</p>
+          <p><strong>Stock:</strong> {{ product.stock }}</p>
+          <p><strong>Category:</strong> {{ product.category }}</p>
+          <button (click)="deleteProduct(product.id)">Delete Product</button>
+        </div>
+        <hr>
+      </li>
+      <li *ngIf="products.length === 0">
+        <p>No products available</p>
+      </li>
+    </ul>
+  </div>
+</div>

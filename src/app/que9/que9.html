@@ -1,0 +1,44 @@
+
+<div>
+  <h1>Products and Save for Later</h1>
+  
+  <div>
+    <h2>Products</h2>
+    <ul id="products">
+      <li *ngFor="let product of products">
+        <div>
+          <img [src]="product.thumbnail" [alt]="product.title" width="100" height="100">
+          <h3>{{ product.title }}</h3>
+          <p>{{ product.description }}</p>
+          <p><strong>Price:</strong> ${{ product.price }}</p>
+          <p><strong>Rating:</strong> {{ product.rating }}/5</p>
+          <p><strong>Stock:</strong> {{ product.stock }}</p>
+          <p><strong>Category:</strong> {{ product.category }}</p>
+          <button (click)="addsaveforlater(product.id)">Add to Save for Later</button>
+        </div>
+        <hr>
+      </li>
+    </ul>
+  </div>
+  
+  <div>
+    <h2>Save for Later</h2>
+    <ul id="saveforlater">
+      <li *ngFor="let item of saveforlater">
+        <div>
+          <img [src]="item.thumbnail" [alt]="item.title" width="100" height="100">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+          <p><strong>Price:</strong> ${{ item.price }}</p>
+          <p><strong>Rating:</strong> {{ item.rating }}/5</p>
+          <p><strong>Stock:</strong> {{ item.stock }}</p>
+          <p><strong>Category:</strong> {{ item.category }}</p>
+        </div>
+        <hr>
+      </li>
+      <li *ngIf="saveforlater.length === 0">
+        <p>No items saved for later</p>
+      </li>
+    </ul>
+  </div>
+</div>
